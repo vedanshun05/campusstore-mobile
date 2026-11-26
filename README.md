@@ -30,3 +30,9 @@ Type a word, try a whitespace-only value, and tap Clear. The preview appears for
 Home and Explore are native tabs inside a root Stack. A category card now opens the shared `/category/[id]` screen. The screen reads the ID, looks up the category, and shows its name and a “Products coming next” message. An unknown ID shows “Category not found.”
 
 Open each category and check its title, then go Back to Home and switch to Explore. Open `/category/999` to check the invalid route and its Back button.
+
+## Assignment 4
+
+Four categories now have two products each. Each detail screen filters the typed `Product` array by `categoryId` and renders reusable product cards in a scroll view. ADD shows the selected product’s name and “Cart coming soon.”
+
+Check that every category shows its own two products. Tap ADD on different products and check the name in each alert. Try the unknown ID again.

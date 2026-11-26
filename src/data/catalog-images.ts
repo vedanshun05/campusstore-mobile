@@ -6,4 +6,12 @@ export const catalogImages: Record<string, ImageSourcePropType | undefined> = {
   'between-class-snacks': require('../../assets/catalog/between-class-snacks.jpg'),
   'study-desk': require('../../assets/catalog/study-desk.jpg'),
   'refill-essentials': require('../../assets/catalog/refill-essentials.jpg'),
+  'ruled-notebook': require('../../assets/catalog/ruled-notebook.jpg'),
+  'gel-pens': require('../../assets/catalog/gel-pens.jpg'),
+  'roasted-chana': require('../../assets/catalog/roasted-chana.jpg'),
+  'peanut-chikki': require('../../assets/catalog/peanut-chikki.jpg'),
+  'index-cards': require('../../assets/catalog/index-cards.jpg'),
+  'sticky-tabs': require('../../assets/catalog/sticky-tabs.jpg'),
+  'steel-bottle': require('../../assets/catalog/steel-bottle.jpg'),
+  'bottle-brush': require('../../assets/catalog/bottle-brush.jpg'),
 };
