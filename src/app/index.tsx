@@ -1,98 +1,155 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { colors } from '@/constants/theme';
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <View style={styles.brandRow}>
+          <View style={styles.brandMark}>
+            <Text style={styles.brandInitials}>CS</Text>
+          </View>
+          <View style={styles.brandCopy}>
+            <Text accessibilityRole="header" style={styles.brand}>CampusStore</Text>
+            <Text style={styles.location}>North Campus · Student Centre</Text>
+          </View>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View style={styles.hero}>
+          <View style={styles.heroRing} />
+          <View style={[styles.heroRing, styles.innerRing]} />
+          <Text style={styles.tagline}>Between classes, find what you need.</Text>
+        </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+        <View style={styles.searchRow}>
+          <TextInput
+            accessibilityLabel="Search campus essentials"
+            autoCapitalize="none"
+            placeholder="Search campus essentials"
+            placeholderTextColor={colors.muted}
+            returnKeyType="search"
+            style={styles.search}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <View style={styles.categories}>
+          <Text accessibilityRole="header" style={styles.sectionTitle}>Shop by Category</Text>
+          <Text style={styles.intro}>
+            Browse lecture supplies, quick snacks, study gear, and refill essentials.
+          </Text>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: 'center',
+    backgroundColor: colors.background,
+  },
+  content: {
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 28,
+    gap: 18,
+  },
+  brandRow: {
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
-  safeArea: {
+  brandMark: {
+    backgroundColor: colors.mint,
+    borderRadius: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+  },
+  brandInitials: {
+    color: colors.green,
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  brandCopy: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
   },
-  heroSection: {
-    alignItems: 'center',
+  brand: {
+    color: colors.ink,
+    fontSize: 24,
+    fontWeight: '800',
+    letterSpacing: -0.6,
+  },
+  location: {
+    color: colors.muted,
+    fontSize: 13,
+    marginTop: 2,
+  },
+  hero: {
+    backgroundColor: colors.green,
+    borderRadius: 24,
+    paddingHorizontal: 20,
+    paddingVertical: 24,
+    overflow: 'hidden',
+    minHeight: 136,
     justifyContent: 'center',
+  },
+  heroRing: {
+    position: 'absolute',
+    right: -44,
+    bottom: -83,
+    width: 207,
+    height: 207,
+    borderWidth: 1,
+    borderColor: '#648574',
+    borderRadius: 104,
+  },
+  innerRing: {
+    right: -24,
+    bottom: -63,
+    width: 167,
+    height: 167,
+    borderRadius: 84,
+  },
+  tagline: {
+    color: colors.white,
+    fontSize: 32,
+    fontWeight: '800',
+    letterSpacing: -0.9,
+    maxWidth: 380,
+  },
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderColor: colors.line,
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 14,
+  },
+  search: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    minHeight: 50,
+    color: colors.ink,
+    fontSize: 16,
+    paddingVertical: 10,
   },
-  title: {
-    textAlign: 'center',
+  categories: {
+    gap: 6,
   },
-  code: {
-    textTransform: 'uppercase',
+  sectionTitle: {
+    color: colors.ink,
+    fontSize: 24,
+    fontWeight: '800',
+    letterSpacing: -0.5,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  intro: {
+    color: colors.muted,
+    fontSize: 15,
+    lineHeight: 21,
   },
 });
