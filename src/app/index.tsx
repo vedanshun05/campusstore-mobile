@@ -1,9 +1,21 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import CategoryCard from '@/components/CategoryCard';
+import { categories } from '@/data/categories';
+import type { Category } from '@/data/categories';
 
 import { colors } from '@/constants/theme';
 
 export default function HomeScreen() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const trimmedSearch = searchQuery.trim();
+
+  function openCategory(category: Category) {
+    Alert.alert(category.name);
+  }
+
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -26,19 +38,38 @@ export default function HomeScreen() {
         <View style={styles.searchRow}>
           <TextInput
             accessibilityLabel="Search campus essentials"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
             autoCapitalize="none"
             placeholder="Search campus essentials"
             placeholderTextColor={colors.muted}
             returnKeyType="search"
             style={styles.search}
           />
+          {searchQuery.length > 0 && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+              onPress={() => setSearchQuery('')}
+              style={styles.clearButton}>
+              <Text style={styles.clearLabel}>Clear</Text>
+            </Pressable>
+          )}
         </View>
+        {trimmedSearch.length > 0 && (
+          <Text style={styles.searchPreview}>Searching for: {trimmedSearch}</Text>
+        )}
 
         <View style={styles.categories}>
           <Text accessibilityRole="header" style={styles.sectionTitle}>Shop by Category</Text>
           <Text style={styles.intro}>
             Browse lecture supplies, quick snacks, study gear, and refill essentials.
           </Text>
+          <View style={styles.categoryGrid}>
+            {categories.map((category) => (
+              <CategoryCard key={category.id} category={category} onPress={openCategory} />
+            ))}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -138,8 +169,30 @@ const styles = StyleSheet.create({
     fontSize: 16,
     paddingVertical: 10,
   },
+  clearButton: {
+    minHeight: 44,
+    paddingHorizontal: 6,
+    justifyContent: 'center',
+  },
+  clearLabel: {
+    color: colors.green,
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  searchPreview: {
+    color: colors.muted,
+    fontSize: 14,
+    marginTop: -8,
+  },
   categories: {
     gap: 6,
+  },
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 10,
+    marginTop: 6,
   },
   sectionTitle: {
     color: colors.ink,
