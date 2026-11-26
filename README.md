@@ -24,3 +24,9 @@ To verify this milestone, launch Home on a narrow phone viewport, check that the
 Home now has a controlled search field, a Clear button, and a live preview. Category cards come from the typed `Category` array. Each card opens a native alert with its category name.
 
 Type a word, try a whitespace-only value, and tap Clear. The preview appears for nonblank text, and the four cards stay visible. Tap each card to check its alert.
+
+## Assignment 3
+
+Home and Explore are native tabs inside a root Stack. A category card now opens the shared `/category/[id]` screen. The screen reads the ID, looks up the category, and shows its name and a “Products coming next” message. An unknown ID shows “Category not found.”
+
+Open each category and check its title, then go Back to Home and switch to Explore. Open `/category/999` to check the invalid route and its Back button.

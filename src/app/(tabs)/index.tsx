@@ -1,19 +1,20 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CategoryCard from '@/components/CategoryCard';
+import { colors } from '@/constants/theme';
 import { categories } from '@/data/categories';
 import type { Category } from '@/data/categories';
 
-import { colors } from '@/constants/theme';
-
 export default function HomeScreen() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const trimmedSearch = searchQuery.trim();
 
   function openCategory(category: Category) {
-    Alert.alert(category.name);
+    router.push({ pathname: '/category/[id]', params: { id: category.id } });
   }
 
   return (
