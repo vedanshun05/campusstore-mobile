@@ -1,12 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CategoryCard from '@/components/CategoryCard';
 import { colors } from '@/constants/theme';
 import { categories } from '@/data/categories';
 import type { Category } from '@/data/categories';
+
+const brandMark = require('../../../assets/brand/campusstore-mark.png');
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -22,7 +24,7 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.brandRow}>
           <View style={styles.brandMark}>
-            <Text style={styles.brandInitials}>CS</Text>
+            <Image accessible={false} source={brandMark} resizeMode="contain" style={styles.brandIcon} />
           </View>
           <View style={styles.brandCopy}>
             <Text accessibilityRole="header" style={styles.brand}>CampusStore</Text>
@@ -31,9 +33,14 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.hero}>
-          <View style={styles.heroRing} />
-          <View style={[styles.heroRing, styles.innerRing]} />
-          <Text style={styles.tagline}>Between classes, find what you need.</Text>
+          <Image accessible={false} source={brandMark} resizeMode="contain" style={styles.heroMark} />
+          <Text
+            accessibilityRole="header"
+            accessibilityLabel="Between classes, find what you need."
+            style={styles.tagline}>
+            Between classes,{'\n'}
+            <Text style={styles.taglineEmphasis}>{'find what you\u00A0need.'}</Text>
+          </Text>
         </View>
 
         <View style={styles.searchRow}>
@@ -97,15 +104,16 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   brandMark: {
-    backgroundColor: colors.mint,
-    borderRadius: 14,
-    paddingHorizontal: 10,
-    paddingVertical: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 52,
+    height: 52,
+    borderRadius: 15,
+    backgroundColor: colors.green,
   },
-  brandInitials: {
-    color: colors.green,
-    fontSize: 16,
-    fontWeight: '800',
+  brandIcon: {
+    width: 38,
+    height: 38,
   },
   brandCopy: {
     flex: 1,
@@ -124,35 +132,32 @@ const styles = StyleSheet.create({
   hero: {
     backgroundColor: colors.green,
     borderRadius: 24,
-    paddingHorizontal: 20,
+    paddingHorizontal: 22,
     paddingVertical: 24,
     overflow: 'hidden',
-    minHeight: 136,
+    minHeight: 154,
     justifyContent: 'center',
   },
-  heroRing: {
+  heroMark: {
     position: 'absolute',
-    right: -44,
-    bottom: -83,
-    width: 207,
-    height: 207,
-    borderWidth: 1,
-    borderColor: '#648574',
-    borderRadius: 104,
-  },
-  innerRing: {
-    right: -24,
-    bottom: -63,
-    width: 167,
-    height: 167,
-    borderRadius: 84,
+    right: -33,
+    bottom: -47,
+    width: 176,
+    height: 176,
+    opacity: 0.16,
   },
   tagline: {
-    color: colors.white,
-    fontSize: 32,
+    color: colors.background,
+    fontSize: 29,
+    lineHeight: 39,
+    fontWeight: '600',
+    letterSpacing: -0.5,
+  },
+  taglineEmphasis: {
+    color: colors.mintAccent,
+    fontSize: 34,
     fontWeight: '800',
     letterSpacing: -0.9,
-    maxWidth: 380,
   },
   searchRow: {
     flexDirection: 'row',

@@ -1,17 +1,46 @@
 # CampusStore
 
-CampusStore is a mobile browser for campus essentials at the fictional North Campus Student Centre.
+<img src="assets/brand/campusstore-app-icon.png" alt="Ivory tote with an open-book cutout on an emerald background" width="88" />
 
-## Run on Android
+**Between classes, find what you need.**
 
-Open the project in VS Code. In Android Studio, start a virtual device from Device Manager. From the VS Code terminal, run:
+CampusStore is an Expo and React Native app for browsing campus essentials at the fictional North Campus Student Centre. The current Home screen puts the slogan in an emerald banner with a mint accent and uses the tote-and-book mark in the header. The same mark is configured for app icons, the splash screen, and the web favicon.
+
+## What you can do
+
+- Browse eight products across Lecture Supplies, Between-Class Snacks, Study Desk, and Refill Essentials.
+- Try the assignment’s Home search preview. Typing `bottle` shows **Searching for: bottle** and leaves the category grid in place. Open **Refill Essentials** to find the Steel Water Bottle.
+- Open a category to see its product count and two-column grid. **ADD** shows a product-specific **Cart coming soon** alert.
+
+<details>
+<summary>CampusStore logo</summary>
+
+The ivory tote and open-book mark was created with the built-in ImageGen tool. The transparent mark, launcher icons, and favicon are in [assets/brand](assets/brand).
+
+> Create one polished, original logo mark for CampusStore, a student essentials shopping app. A minimal flat vector-style emblem in solid warm ivory (#F8F5EB) on a truly transparent square canvas. Combine a campus bookstore tote and an open book in one silhouette: the bag is a single solid softly rounded trapezoid with a thick, softly rounded inverted-U handle, and the open book is formed by a compact, broad cut-out in the middle of the bag, with two symmetrical pages meeting in a distinct central crease. The tote and book should read instantly as one mark, with the visual simplicity of a modern mobile app icon. Center the mark optically and leave generous even clear space. Use filled shapes, smooth crisp outlines and generous negative space that remains legible at 24 pixels. No letters, wording, text, gradients, shadows, extraneous lines, or background tile. The cream mark will be placed on deep emerald #184333.
+
+</details>
+
+## Run locally
+
+Install dependencies from the project directory.
 
 ```sh
 npm ci
-npm run android
 ```
 
-Expo opens the project in Expo Go on the virtual device. Run `npm run typecheck` and `npm run lint` to check the source.
+- **Android emulator** — Start a virtual device in Android Studio’s Device Manager, then run `npm run android`. If tapping the search field leaves the keyboard hidden, enable **Show on-screen keyboard** in the virtual device’s physical keyboard settings.
+- **iOS Simulator** — On a Mac with Xcode and an iOS Simulator runtime installed, run `npm run ios`. [Expo iOS Simulator setup](https://docs.expo.dev/workflow/ios-simulator/)
+- **Physical iPhone** — Use a client compatible with Expo SDK 58 and connect it to the project’s development server. [Expo Go compatibility and iPhone setup](https://docs.expo.dev/troubleshooting/expo-go-version-mismatch/#physical-iphone-or-ipad)
+- **Web browser** — Run `npm run web` to preview the same catalog in a browser.
+
+Run `npm run typecheck` and `npm run lint` to check the source.
+
+## Screenshot
+
+CampusStore Home and its app-drawer entry on the Pixel 6 Android 15 emulator.
+
+<img src="evidence/current/android-home-and-drawer.png" alt="CampusStore Home on the left, with the CampusStore icon and label in the Android app drawer on the right" width="660" />
 
 ## Assignment 1
 
@@ -111,19 +140,6 @@ Each `Product.categoryId` matches a `Category.id`. Image strings reference bundl
 - `ProductCard` calls `onAdd(product)`. Its prop type ensures the parent receives a `Product`.
 - The router passes an ID to `category/[id].tsx`. Each category uses the same screen.
 - `FlatList` passes each item to `renderItem`, and `keyExtractor` identifies it by its stable ID.
-
-### Android screenshots
-
-<table>
-  <tr>
-    <th>Home</th>
-    <th>Category with two products</th>
-  </tr>
-  <tr>
-    <td><img src="evidence/assignment-5/home.png" alt="CampusStore Home with a search field and four categories" width="260"></td>
-    <td><img src="evidence/assignment-5/product-grid.png" alt="Lecture Supplies with a notebook and gel pens in a two-column grid" width="260"></td>
-  </tr>
-</table>
 
 ### Submission evidence
 

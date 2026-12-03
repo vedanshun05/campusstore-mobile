@@ -4,21 +4,21 @@
     "slug": "campusstore-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/brand/campusstore-app-icon.png",
     "scheme": "campusstore",
     "userInterfaceStyle": "light",
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#184333",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/brand/campusstore-adaptive-foreground.png",
+        "monochromeImage": "./assets/brand/campusstore-adaptive-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.campusstore.mobile"
     },
     "web": {
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/brand/campusstore-favicon.png"
     },
     "plugins": [
       "expo-router",
@@ -26,8 +26,8 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#184333",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "image": "./assets/brand/campusstore-mark.png",
+          "imageWidth": 112
         }
       ]
     ],

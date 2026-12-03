@@ -5,6 +5,6 @@ export const colors = {
   muted: '#546358',
   green: '#184333',
   mint: '#E6EDE0',
+  mintAccent: '#CEF2C3',
   line: '#DADDD0',
-  white: '#FFFFFF',
 };
